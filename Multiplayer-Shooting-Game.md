@@ -61,6 +61,32 @@ Using these properties of Unity cameras, we can configure our scene so that the 
 
 Thus, the real-world view will be rendered under our virtual objects. Once we set up the corresponding relationship between the real world and our virtual space through localization approach, we will achieve the augmented reality effect, since we have the real world view, and we also have virtual gaming elements in their right place, on top of the real world plane.”
 
+### Scripts
+
+There are four scripts used for this shooting game under /shooting/scripts.
+
+**PlayerController.cs**
+
+PlayerController is the main part of this game. This script is attached with the player prefab and it controls the behavior of player’s movement. If useROS is selected, player first gets its starting position from ROS, and drone model never moves in the game unless ROS send a new location. We calculate the next point (waypoint) which player should move to. Waypoint is calculated by the current position plus the player input from Oculus touch. At this point, the drone will not move to the waypoint – we also have to check if there are any collisions between players or player and wall. If there is a collision, we recalculate the waypoint (usually it’s the current position without adding joystick input). After double-checking the waypoint, we can send this location to ROS, and move the 3D model position in the scene based on the actual location received from ROS. 
+
+One thing to be careful about is that Unity is lefthanded system, and ROS is righthanded system. When we send/receive position from ROS, remember to switch the value of y and z. However, we are not sure if the current coordinate transform in the script is fully correct; please do further testing with a real drone.
+
+A simple algorithm for collision detection between players is also written in this script. The logic is straightforward – we use OnCollisionEnter function to check if two invisible spheres on the drone models touch each other. If there is a collision, we have to reset the waypoint to the previous position. 
+
+Drone and bounding box’s collision detection algorithm will be fully described in the pong game documentation.
+
+**SceneConfiguration.cs**
+
+SceneConfiguration declares and initializes the variable used for config object introduced in the first section. The function to resize the bounding walls is also implemented here.
+
+**Health.cs**
+
+Health is also attached to the player prefab. This script calculates health change, plays the fire effect, and send a message to ROS to land the drone when the player died. 
+
+**Bullets.cs**
+
+Bullets.cs is one of the components of bullet prefab. When a bullet hits the opponent, the bullet game object will be destroyed, and the other player’s health will deduct ten points.
+
 ### System Set Up
 
 The system setup process is the same for all games.
