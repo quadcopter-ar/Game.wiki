@@ -36,7 +36,7 @@ Another tricky point that needs to be mentioned is that, one should NEVER put a 
 (Please refer to https://github.com/weidongguo/QuadcopterAR/wiki/Framework)
 The two main packages we used here are DirectShow library by Microsoft, and ROSlib for C++. We wrapped up these two libraries and implemented two Unity assets through DLLs. The instructions for using these two assets will be described here.
 
-## DirectShow
+**DirectShow**
 
 The DirectShow library is under Assets/Framework/Scripts/DirectShow/ folder. Actually, there's no need to touch the scripts and DLLs directly when using the DirectShow library: one just needs to simply import the GoProPrefab.prefab under Assets/Framework/Prefabs/. There might be some difference between the prefab and the final version we used, but the GoPro plane must be included the prefab, the only thing to adjust is the dual camera part.
 
@@ -48,7 +48,7 @@ Using these properties of Unity cameras, we can configure our scene so that the 
 
 Thus, the real world view will be rendered under our virtual objects. Once we set up the corresponding relationship between the real world and our virtual space through localization approach, we will achieve the augmented reality effect, since we have the real world view, and we also have virtual gaming elements in their right place, on top of the real world plane.
 
-## ROS
+**ROS**
 
 ROS plays an important role in our project. It communicates between the game and our localization system. This communication is a two-way communication: the game sends the controlling information to ROS(already implemented by Naveen, but not tested), and the ROS sends back the location information to the game. For more details of ROS settings, please refer to the ROS side documents. Some of the settings of ROS system are included in the Setup & Configure Instructions page. Here I'll describe the overview of the ROS system and how it's utilized in our games.
 
@@ -68,7 +68,7 @@ This script Paddle.cs is attached with the player prefab and it controls the beh
 
 One thing to be careful about is that Unity is lefthanded system, and ROS is righthanded system. When we send/receive position from ROS, remember to switch the value of y and z. However, we are not sure if the current coordinate transform in the script is fully correct; please do further testing with a real drone.
 
-## Static objects collision detection algorithm
+**Static objects collision detection algorithm**
 We first get the position the player wants to go and then use CalculateCollison() method to check which wall it may collide if drone moves along this direction. Then based on the walls we get, we will add 1 either in x coordinate or y coordinate or z coordinate (please see VerifyTarget() method) and get the test point. After that, we use the test point to check whether there is collision if the drone flies from the current point to the test point. If there does a collision, then we make the drone stay in the current position rather than move. If there is no collision, we will send waypoint to ROS. We are using test point to check collision because the drone in reality is not a point and we have to make sure the edge of drone will not touch the wall.
 
 # System Set Up
